@@ -1,0 +1,90 @@
+Run started:2025-12-05 12:19:38.104284
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: vulnerable_apps/complex_vulnerable.py:4:0
+3	import hashlib          # [AÇIK] Weak crypto için gerekli
+4	import subprocess       # [AÇIK] Insecure subprocess için gerekli
+5	from flask import Flask, request, session, redirect, url_for, render_template_string
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'cok_gizli_anahtar_123'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b105_hardcoded_password_string.html
+   Location: vulnerable_apps/complex_vulnerable.py:10:17
+9	# [AÇIK 1] Hardcoded Secret Key (Bandit B105)
+10	app.secret_key = "cok_gizli_anahtar_123"
+11	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b324_hashlib.html
+   Location: vulnerable_apps/complex_vulnerable.py:24:11
+23	    # MD5 güvenli değildir
+24	    return hashlib.md5(password.encode()).hexdigest()
+25	
+
+--------------------------------------------------
+>> Issue: [B605:start_process_with_a_shell] Starting a process with a shell: Seems safe, but may be changed in the future, consider rewriting without shell
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b605_start_process_with_a_shell.html
+   Location: vulnerable_apps/complex_vulnerable.py:28:11
+27	def list_system_files():
+28	    return os.popen("ls -la").read()
+29	
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b607_start_process_with_partial_path.html
+   Location: vulnerable_apps/complex_vulnerable.py:28:11
+27	def list_system_files():
+28	    return os.popen("ls -la").read()
+29	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b608_hardcoded_sql_expressions.html
+   Location: vulnerable_apps/complex_vulnerable.py:95:16
+94	        # [AÇIK 2] SQL Injection
+95	        query = f"SELECT * FROM users WHERE username='{u}' AND password='{p}'"
+96	        c.execute(query)
+
+--------------------------------------------------
+>> Issue: [B201:flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
+   Severity: High   Confidence: Medium
+   CWE: CWE-94 (https://cwe.mitre.org/data/definitions/94.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b201_flask_debug_true.html
+   Location: vulnerable_apps/complex_vulnerable.py:168:4
+167	    # [AÇIK 4] Debug modu açık
+168	    app.run(debug=True, port=5001)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 114
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 4
+		Medium: 1
+		High: 2
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 2
+		High: 4
+Files skipped (0):

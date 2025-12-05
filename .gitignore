@@ -1,0 +1,37 @@
+# --- Python Derleme Dosyaları ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Sanal Ortam (Virtual Environment) ---
+# Bunu kesinlikle yüklememelisin, çok yer kaplar.
+venv/
+env/
+.env
+
+# --- Veritabanı Dosyaları ---
+# Kod çalıştığında bunlar otomatik oluşur, repoda olmasına gerek yok.
+*.db
+*.sqlite3
+
+# --- VS Code ve Editör Ayarları ---
+.vscode/
+.idea/
+
+# --- İşletim Sistemi Dosyaları ---
+.DS_Store
+Thumbs.db
+
+# --- Yüklenen Test Dosyaları (Uploads) ---
+# Klasör yapısı kalsın ama içine yüklediğin 'hack.py' gibi dosyalar gitmesin.
+vulnerable_apps/uploads/*
+secure_apps/uploads/*
+
+# Ama uploads klasörünün kendisinin gitmesi için (içine boş bir .gitkeep koyacağız)
+!vulnerable_apps/uploads/.gitkeep
+!secure_apps/uploads/.gitkeep
+
+# --- Raporlar (Opsiyonel) ---
+# Eğer raporları da Git'e atmak istersen aşağıdaki satırı silme (# ile kalsın).
+# İstemiyorsan başındaki # işaretini kaldır.
+# reports/*.txt

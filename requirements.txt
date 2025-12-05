@@ -1,0 +1,5 @@
+Flask==3.0.0
+bandit==1.7.5
+werkzeug==3.0.1
+
+pbr==6.0.0
